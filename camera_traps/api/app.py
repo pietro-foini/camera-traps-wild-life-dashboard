@@ -8,7 +8,7 @@ from flask import session
 
 from camera_traps.api.server import server
 from camera_traps.data import Classes
-from camera_traps.settings import SITES
+from camera_traps.db.config import db
 
 dmc.add_figure_templates(default="mantine_light")
 
@@ -212,7 +212,8 @@ app.layout = dmc.MantineProvider(
                                                     label="Site",
                                                     placeholder="All",
                                                     data=[
-                                                        {"value": k, "label": v.get("name")} for k, v in SITES.items()
+                                                        {"value": row["site"], "label": str(row["site"])}
+                                                        for _, row in db.run_sql_file("get_sites.sql").iterrows()
                                                     ],
                                                     clearable=True,
                                                 ),

@@ -11,7 +11,7 @@ from camera_traps.api.components import create_card, create_title
 from camera_traps.api.config import CONTINUOUS_SCALE, GRAPH_CONFIG, STATUS_COLOR_MAP
 from camera_traps.data import Classes
 from camera_traps.db.config import db
-from camera_traps.settings import SITES, S
+from camera_traps.settings import S
 
 dash.register_page(__name__, path="/home", title="Home", order=0)
 
@@ -278,15 +278,13 @@ def update_map(theme: str, date_range: list[str | None], sites: list[str], hour_
         "end_hour": hour_range[1],
     }
     df_kpi = db.run_sql_file("home/get_kpi.sql", parameters=params)
-    df_location = pd.DataFrame.from_dict(SITES, orient="index").reset_index(names="site")
-    df_trap = pd.merge(df_location, df_kpi, on="site", how="right")
 
     # Create figure.
     fig = px.scatter_mapbox(
-        df_trap,
-        lat="lat",
-        lon="lon",
-        custom_data=["name", "total_videos"],
+        df_kpi,
+        lat="latitude",
+        lon="longitude",
+        custom_data=["site", "total_videos"],
     )
     fig.update_traces(
         marker=dict(size=13, color="#E07A5F", opacity=1.0),
@@ -296,8 +294,8 @@ def update_map(theme: str, date_range: list[str | None], sites: list[str], hour_
     )
     fig.add_trace(
         go.Scattermapbox(
-            lat=df_trap["lat"],
-            lon=df_trap["lon"],
+            lat=df_kpi["latitude"],
+            lon=df_kpi["longitude"],
             mode="markers",
             marker=dict(size=26, color="#E07A5F", opacity=0.35),
             hoverinfo="skip",
@@ -318,7 +316,7 @@ def update_map(theme: str, date_range: list[str | None], sites: list[str], hour_
         autosize=True,
     )
 
-    return fig, len(df_trap)
+    return fig, len(df_kpi)
 
 
 @callback(
