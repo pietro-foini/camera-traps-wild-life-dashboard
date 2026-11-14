@@ -1,7 +1,7 @@
 SELECT
     site,
-    ANY_VALUE(latitude) AS latitude,
-    ANY_VALUE(longitude) AS longitude,
+    MAX(latitude) AS latitude,
+    MAX(longitude) AS longitude,
     COUNT(DISTINCT id) AS total_videos
 FROM video_inputs
 WHERE TRUE
