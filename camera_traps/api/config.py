@@ -21,3 +21,9 @@ EDIT_COLOR_MAP = {
     "Relabeled": "#3D5A80",
     "Added": "#F2CC8F",
 }
+
+PALETTE = [
+    "#2d6a3e",
+    "#3b82a6",
+    "#3D5A80" "#e09f3e",
+]

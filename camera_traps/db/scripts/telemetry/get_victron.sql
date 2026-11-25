@@ -1,0 +1,17 @@
+SELECT
+    id,
+    site,
+    state,
+    battery_v,
+    battery_a,
+    solar_w,
+    yield_wh,
+    load_a,
+    recorded_at
+FROM victron_readings
+WHERE TRUE
+    AND CAST(created_at AS DATE) BETWEEN :start_date AND :end_date
+    AND EXTRACT(HOUR FROM created_at) >= :start_hour
+    AND EXTRACT(HOUR FROM created_at) < :end_hour
+    AND (:sites IS NULL OR site = ANY(:sites))
+ORDER BY recorded_at ASC;
