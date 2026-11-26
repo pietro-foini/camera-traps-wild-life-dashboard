@@ -1,7 +1,6 @@
 import dash
 import dash_mantine_components as dmc
 import pandas as pd
-import plotly.express as px
 import plotly.graph_objects as go
 from dash import Input, Output, callback, dcc
 from dash.exceptions import PreventUpdate
