@@ -10,8 +10,8 @@ SELECT
     recorded_at
 FROM victron_readings
 WHERE TRUE
-    AND CAST(created_at AS DATE) BETWEEN :start_date AND :end_date
-    AND EXTRACT(HOUR FROM created_at) >= :start_hour
-    AND EXTRACT(HOUR FROM created_at) < :end_hour
+    AND CAST(recorded_at AS DATE) BETWEEN :start_date AND :end_date
+    AND EXTRACT(HOUR FROM recorded_at) >= :start_hour
+    AND EXTRACT(HOUR FROM recorded_at) < :end_hour
     AND (:sites IS NULL OR site = ANY(:sites))
 ORDER BY recorded_at ASC;

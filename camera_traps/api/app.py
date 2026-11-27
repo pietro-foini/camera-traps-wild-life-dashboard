@@ -196,7 +196,7 @@ app.layout = dmc.MantineProvider(
                                     children=[
                                         dmc.SimpleGrid(
                                             cols={"base": 1, "sm": 2, "md": 5},
-                                            spacing="md",
+                                            spacing="xs",
                                             pt="md",
                                             pb="xs",
                                             px="md",
