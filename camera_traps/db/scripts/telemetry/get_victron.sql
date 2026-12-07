@@ -7,6 +7,7 @@ SELECT
     solar_w,
     yield_wh,
     load_a,
+    temperature,
     recorded_at
 FROM victron_readings
 WHERE TRUE

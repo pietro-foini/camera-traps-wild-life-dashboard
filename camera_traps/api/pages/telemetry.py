@@ -277,8 +277,8 @@ def update_battery_solar(theme: str, date_range: list[str | None], sites: list[s
                 legendgroup=str(site),
                 mode="lines+markers",
                 line=dict(color=color),
-                customdata=df_site[["state"]],
-                hovertemplate=f"<b>Site {site}</b> · Voltage: <b>%{{y:.2f}} V</b> (%{{customdata[0]}})<extra></extra>",
+                customdata=df_site[["state", "temperature"]],
+                hovertemplate=f"<b>Site {site}</b> · Voltage: <b>%{{y:.2f}} V</b> (%{{customdata[0]}}; %{{customdata[1]}} °C)<extra></extra>",
             ),
             row=1,
             col=1,
@@ -366,12 +366,13 @@ def update_system_overview(date_range: list[str | None], sites: list[str], hour_
     battery_a = df_latest["battery_a"].iloc[0]
     state = df_latest["state"].iloc[0]
     load_a = df_latest["load_a"].iloc[0]
+    temperature = df_latest["temperature"].iloc[0]
     site_label = df_latest["site"].iloc[0]
     last_update = df_latest["recorded_at"].iloc[0]
 
     return (
         f"{solar_w:.0f} W",
-        [f"{battery_v:.2f} V", html.Br(), f"{battery_a:+.1f} A", html.Br(), state],
+        [f"{battery_v:.2f} V", html.Br(), f"{battery_a:+.1f} A", html.Br(), f"{temperature} °C", html.Br(), state],
         f"{load_a:.1f} A",
         f"Site: {site_label} - Last update: {last_update}",
     )
