@@ -343,11 +343,14 @@ def update_system_overview(date_range: list[str | None], sites: list[str], hour_
     if not date_range[0] or not date_range[1]:
         raise PreventUpdate
 
+    if len(sites) != 1:
+        return "--", "--", "--", "Select a specific site"
+
     # Retrieve data.
     params = {
         "start_date": date_range[0],
         "end_date": date_range[1],
-        "sites": sites if sites else None,
+        "sites": sites,
         "start_hour": hour_range[0],
         "end_hour": hour_range[1],
     }
@@ -359,7 +362,7 @@ def update_system_overview(date_range: list[str | None], sites: list[str], hour_
     df_victron["recorded_at"] = pd.to_datetime(df_victron["recorded_at"]).dt.tz_localize(None)
 
     # Latest reading per site.
-    df_latest = df_victron.sort_values("recorded_at").groupby("site").tail(1)
+    df_latest = df_victron.sort_values("recorded_at").tail(1)
 
     solar_w = df_latest["solar_w"].iloc[0]
     battery_v = df_latest["battery_v"].iloc[0]

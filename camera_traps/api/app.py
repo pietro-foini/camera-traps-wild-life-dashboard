@@ -78,7 +78,7 @@ app.layout = dmc.MantineProvider(
                                                 gap="xs",
                                                 mr="md",
                                                 children=[
-                                                    DashIconify(icon="tabler:paw", width=24, color="white"),
+                                                    # DashIconify(icon="tabler:paw", width=24, color="white"),
                                                     dmc.Text(children="Dashboard", fw=700, size="lg", c="white"),
                                                 ],
                                             ),
