@@ -50,3 +50,7 @@
     background-color: var(--primary-dark) !important;
     font-weight: 600;
 }
+
+.mantine-MultiSelect-inputField:not(:only-child)::placeholder {
+    color: transparent;
+}
