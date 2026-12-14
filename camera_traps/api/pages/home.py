@@ -308,7 +308,7 @@ def update_map(theme: str, date_range: list[str | None], sites: list[str], hour_
         hovermode="closest",
         mapbox=dict(
             accesstoken=S.MAPBOX_TOKEN,
-            center=go.layout.mapbox.Center(lat=44.6337, lon=9.7314),
+            center=go.layout.mapbox.Center(lat=44.675183, lon=9.802463),
             style="dark" if theme == "dark" else "light",
             zoom=12,
         ),
