@@ -318,6 +318,11 @@ def update_battery_solar(theme: str, date_range: list[str | None], sites: list[s
     fig.update_xaxes(title_text="Datetime", row=2, col=1)
     fig.update_layout(
         template="mantine_dark" if theme == "dark" else "mantine_light",
+        hoverlabel=dict(
+            bgcolor="rgba(37, 38, 43, 0.95)" if theme == "dark" else "rgba(255, 255, 255, 0.95)",
+            bordercolor="#373A40" if theme == "dark" else "#dee2e6",
+            font=dict(color="#C1C2C5" if theme == "dark" else "#212529"),
+        ),
         legend=dict(title_text="Site"),
         hovermode="x unified",
         hoversubplots="axis",

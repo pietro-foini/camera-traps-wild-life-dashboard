@@ -51,7 +51,7 @@ def logout():
     session.clear()
     params = {
         "returnTo": url_for("login", _external=True),
-        "client_id": S.AUTH0_CLIENT_ID,
+        "client_id": S.AUTH_CLIENT_ID,
     }
     return redirect(f"https://{S.AUTH_DOMAIN}/v2/logout?{urlencode(params)}")
 
