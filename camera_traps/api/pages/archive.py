@@ -33,6 +33,7 @@ layout = dmc.Container(
                                     "field": "filename",
                                     "headerName": "File",
                                     "headerTooltip": "Video file name",
+                                    "tooltipField": "filename",
                                 },
                                 {
                                     "field": "site",
@@ -58,6 +59,7 @@ layout = dmc.Container(
                                     "field": "date",
                                     "headerName": "Datetime",
                                     "headerTooltip": "Video creation date and time",
+                                    "tooltipField": "date",
                                 },
                             ],
                             style={"height": "80vh", "width": "100%"},
