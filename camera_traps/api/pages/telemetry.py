@@ -24,7 +24,7 @@ layout = dmc.Container(
                     gutter="md",
                     children=[
                         dmc.GridCol(
-                            span=5,
+                            span={"base": 12, "lg": 5},
                             children=dmc.Paper(
                                 withBorder=True,
                                 radius="md",
@@ -201,7 +201,7 @@ layout = dmc.Container(
                             ),
                         ),
                         dmc.GridCol(
-                            span=7,
+                            span={"base": 12, "lg": 7},
                             children=dmc.Paper(
                                 withBorder=True,
                                 radius="md",

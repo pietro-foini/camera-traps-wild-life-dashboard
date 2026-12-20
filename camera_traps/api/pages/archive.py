@@ -21,7 +21,7 @@ layout = dmc.Container(
             gutter="md",
             children=[
                 dmc.GridCol(
-                    span=5,
+                    span={"base": 12, "lg": 5},
                     children=dcc.Loading(
                         color="var(--primary)",
                         type="circle",
@@ -63,13 +63,13 @@ layout = dmc.Container(
                                 },
                             ],
                             style={"height": "80vh", "width": "100%"},
-                            defaultColDef={"flex": 1, "filter": True},
+                            defaultColDef={"flex": 1, "filter": True, "minWidth": 110},
                             dashGridOptions={"rowSelection": {"mode": "singleRow"}, "tooltipShowDelay": 20},
                         ),
                     ),
                 ),
                 dmc.GridCol(
-                    span=7,
+                    span={"base": 12, "lg": 7},
                     children=[
                         dmc.Stack(
                             children=[

@@ -1,6 +1,7 @@
 GRAPH_CONFIG = {
     "displayModeBar": False,
     "displaylogo": False,
+    "responsive": True,
 }
 
 CONTINUOUS_SCALE = [

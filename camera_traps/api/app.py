@@ -28,8 +28,25 @@ app = Dash(
     pages_folder="pages",
     assets_folder="assets",
     external_stylesheets=dmc.styles.ALL,
+    meta_tags=[{"name": "viewport", "content": "width=device-width, initial-scale=1"}],
 )
 app.title = "Dashboard"
+
+
+def nav_links(**kwargs):
+    """Navigation links for every page except the welcome page"""
+
+    return [
+        dmc.NavLink(
+            label=page["name"],
+            href=page["relative_path"],
+            active="exact",
+            **kwargs,
+        )
+        for page in page_registry.values()
+        if page["path"] != "/"
+    ]
+
 
 app.layout = dmc.MantineProvider(
     id="mantine-provider",
@@ -54,23 +71,59 @@ app.layout = dmc.MantineProvider(
     },
     children=[
         dcc.Store(id="session-user-store", storage_type="session"),
+        dmc.Drawer(
+            id="mobile-menu",
+            opened=False,
+            size="75%",
+            title="Menu",
+            hiddenFrom="md",
+            children=[
+                *nav_links(),
+                dmc.Divider(my="md"),
+                dmc.Text(children="Appearance", size="sm", fw=600, mb="xs"),
+                dmc.RadioGroup(
+                    id="theme-radio-mobile",
+                    value="light",
+                    children=dmc.Group(
+                        gap="md",
+                        children=[dmc.Radio(label="Light", value="light"), dmc.Radio(label="Dark", value="dark")],
+                    ),
+                ),
+                dmc.Text(children="Language", size="sm", fw=600, mt="md", mb="xs"),
+                dmc.Select(
+                    id="language-select-mobile",
+                    data=[{"value": "en", "label": "English"}],
+                    value="en",
+                    allowDeselect=False,
+                ),
+            ],
+        ),
         dmc.AppShell(
             header={"height": 60},
             padding=0,
             children=[
                 dmc.AppShellHeader(
                     bg="palette.6",
-                    px="md",
+                    px={"base": "xs", "md": "md"},
                     style={"borderBottom": "none"},
                     children=[
                         dmc.Group(
                             justify="space-between",
                             align="center",
+                            wrap="nowrap",
                             h="100%",
                             children=[
                                 dmc.Group(
                                     gap="xs",
+                                    wrap="nowrap",
                                     children=[
+                                        dmc.ActionIcon(
+                                            id="burger-btn",
+                                            variant="transparent",
+                                            hiddenFrom="md",
+                                            size="lg",
+                                            children=dmc.Burger(id="burger", opened=False, color="white", size="sm"),
+                                        ),
                                         dcc.Link(
                                             href="/",
                                             style={"textDecoration": "none"},
@@ -78,33 +131,31 @@ app.layout = dmc.MantineProvider(
                                                 gap="xs",
                                                 mr="md",
                                                 children=[
-                                                    # DashIconify(icon="tabler:paw", width=24, color="white"),
                                                     dmc.Text(children="Dashboard", fw=700, size="lg", c="white"),
                                                 ],
                                             ),
                                         ),
-                                        *[
-                                            dmc.NavLink(
-                                                label=page["name"],
-                                                href=page["relative_path"],
-                                                active="exact",
+                                        dmc.Group(
+                                            visibleFrom="md",
+                                            gap="xs",
+                                            children=nav_links(
                                                 className="nav-header-link",
                                                 w="auto",
                                                 px="sm",
                                                 py="xs",
                                                 c="white",
                                                 style={"borderRadius": "6px"},
-                                            )
-                                            for page in page_registry.values()
-                                            if page["path"] != "/"
-                                        ],
+                                            ),
+                                        ),
                                     ],
                                 ),
                                 dmc.Group(
                                     gap="lg",
                                     align="center",
+                                    wrap="nowrap",
                                     children=[
                                         dmc.Group(
+                                            visibleFrom="md",
                                             gap="xs",
                                             align="center",
                                             children=[
@@ -138,6 +189,7 @@ app.layout = dmc.MantineProvider(
                                             ],
                                         ),
                                         dmc.Group(
+                                            visibleFrom="md",
                                             gap="xs",
                                             align="center",
                                             children=[
@@ -170,7 +222,7 @@ app.layout = dmc.MantineProvider(
                     children=[
                         dmc.Paper(
                             id="filters-bar",
-                            px="md",
+                            px={"base": "xs", "md": "md"},
                             py="sm",
                             radius=0,
                             style={"borderBottom": "1px solid var(--mantine-color-default-border)"},
@@ -199,7 +251,7 @@ app.layout = dmc.MantineProvider(
                                             spacing="xs",
                                             pt="md",
                                             pb="xs",
-                                            px="md",
+                                            px={"base": 0, "md": "md"},
                                             children=[
                                                 dmc.DatePickerInput(
                                                     id="date-range-picker",
@@ -334,6 +386,31 @@ def store_user_session(pathname: str):
 
 
 @callback(
+    Output("mobile-menu", "opened"),
+    Output("burger", "opened"),
+    Input("burger-btn", "n_clicks"),
+    State("mobile-menu", "opened"),
+    prevent_initial_call=True,
+)
+def toggle_mobile_menu(n_clicks: int, is_open: bool):
+    """Open or close the mobile menu"""
+
+    return not is_open, not is_open
+
+
+@callback(
+    Output("mobile-menu", "opened", allow_duplicate=True),
+    Output("burger", "opened", allow_duplicate=True),
+    Input("_pages_location", "pathname"),
+    prevent_initial_call=True,
+)
+def close_mobile_menu(pathname: str):
+    """Close the mobile menu after navigating"""
+
+    return False, False
+
+
+@callback(
     Output("filters-collapse", "opened"),
     Input("toggle-filters-btn", "n_clicks"),
     State("filters-collapse", "opened"),
@@ -343,6 +420,17 @@ def toggle_filters(n_clicks: int, is_open: bool):
     """Open or close filters header"""
 
     return not is_open
+
+
+@callback(
+    Output("theme-radio", "value"),
+    Input("theme-radio-mobile", "value"),
+    prevent_initial_call=True,
+)
+def sync_mobile_theme(theme_value: str):
+    """Mobile theme selector drives the main one"""
+
+    return theme_value
 
 
 @callback(

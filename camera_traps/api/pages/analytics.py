@@ -46,12 +46,12 @@ layout = dmc.Container(
                                     gutter="md",
                                     children=[
                                         dmc.GridCol(
-                                            span=6,
+                                            span={"base": 12, "lg": 6},
                                             children=dmc.Stack(
                                                 gap="md",
                                                 children=[
                                                     dmc.SimpleGrid(
-                                                        cols=4,
+                                                        cols={"base": 2, "sm": 4},
                                                         spacing="md",
                                                         children=[
                                                             create_card(
@@ -111,7 +111,7 @@ layout = dmc.Container(
                                             ),
                                         ),
                                         dmc.GridCol(
-                                            span=6,
+                                            span={"base": 12, "lg": 6},
                                             children=dmc.Paper(
                                                 withBorder=True,
                                                 radius="md",
@@ -143,7 +143,7 @@ layout = dmc.Container(
                                     gutter="md",
                                     children=[
                                         dmc.GridCol(
-                                            span=5,
+                                            span={"base": 12, "lg": 5},
                                             children=dmc.Paper(
                                                 withBorder=True,
                                                 radius="md",
@@ -170,7 +170,7 @@ layout = dmc.Container(
                                             ),
                                         ),
                                         dmc.GridCol(
-                                            span=7,
+                                            span={"base": 12, "lg": 7},
                                             children=dmc.Paper(
                                                 withBorder=True,
                                                 radius="md",
@@ -212,12 +212,12 @@ layout = dmc.Container(
                                     gutter="md",
                                     children=[
                                         dmc.GridCol(
-                                            span=6,
+                                            span={"base": 12, "lg": 6},
                                             children=dmc.Stack(
                                                 gap="md",
                                                 children=[
                                                     dmc.SimpleGrid(
-                                                        cols=4,
+                                                        cols={"base": 2, "sm": 4},
                                                         spacing="md",
                                                         children=[
                                                             create_card(
@@ -270,7 +270,7 @@ layout = dmc.Container(
                                             ),
                                         ),
                                         dmc.GridCol(
-                                            span=6,
+                                            span={"base": 12, "lg": 6},
                                             children=dmc.Paper(
                                                 withBorder=True,
                                                 radius="md",
@@ -302,7 +302,7 @@ layout = dmc.Container(
                                     gutter="md",
                                     children=[
                                         dmc.GridCol(
-                                            span=5,
+                                            span={"base": 12, "lg": 5},
                                             children=dmc.Paper(
                                                 withBorder=True,
                                                 radius="md",
@@ -329,7 +329,7 @@ layout = dmc.Container(
                                             ),
                                         ),
                                         dmc.GridCol(
-                                            span=7,
+                                            span={"base": 12, "lg": 7},
                                             children=dmc.Paper(
                                                 withBorder=True,
                                                 radius="md",

@@ -108,7 +108,9 @@ layout = dmc.Box(
                         children=dmc.Carousel(
                             [dmc.CarouselSlide(create_image_card(d["image"], d["category"])) for d in data],
                             id="carousel-cards",
-                            w=500,
+                            w="100%",
+                            maw=500,
+                            mx="auto",
                             emblaOptions={"loop": True, "align": "start"},
                             autoplay=True,
                         ),
