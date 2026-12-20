@@ -77,26 +77,7 @@ app.layout = dmc.MantineProvider(
             size="75%",
             title="Menu",
             hiddenFrom="md",
-            children=[
-                *nav_links(),
-                dmc.Divider(my="md"),
-                dmc.Text(children="Appearance", size="sm", fw=600, mb="xs"),
-                dmc.RadioGroup(
-                    id="theme-radio-mobile",
-                    value="light",
-                    children=dmc.Group(
-                        gap="md",
-                        children=[dmc.Radio(label="Light", value="light"), dmc.Radio(label="Dark", value="dark")],
-                    ),
-                ),
-                dmc.Text(children="Language", size="sm", fw=600, mt="md", mb="xs"),
-                dmc.Select(
-                    id="language-select-mobile",
-                    data=[{"value": "en", "label": "English"}],
-                    value="en",
-                    allowDeselect=False,
-                ),
-            ],
+            children=nav_links(),
         ),
         dmc.AppShell(
             header={"height": 60},
@@ -420,17 +401,6 @@ def toggle_filters(n_clicks: int, is_open: bool):
     """Open or close filters header"""
 
     return not is_open
-
-
-@callback(
-    Output("theme-radio", "value"),
-    Input("theme-radio-mobile", "value"),
-    prevent_initial_call=True,
-)
-def sync_mobile_theme(theme_value: str):
-    """Mobile theme selector drives the main one"""
-
-    return theme_value
 
 
 @callback(
