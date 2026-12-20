@@ -33,8 +33,7 @@ app = Dash(
 app.title = "Dashboard"
 app.index_string = app.index_string.replace(
     "{%metas%}",
-    '{%metas%}<link rel="manifest" href="/assets/manifest.json">'
-    '<link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512x512.png">',
+    '{%metas%}<link rel="apple-touch-icon" sizes="512x512" href="/assets/icon-512x512.png">',
 )
 
 
