@@ -31,21 +31,10 @@ app = Dash(
     meta_tags=[{"name": "viewport", "content": "width=device-width, initial-scale=1"}],
 )
 app.title = "Dashboard"
-
-
-def nav_links(**kwargs):
-    """Navigation links for every page except the welcome page"""
-
-    return [
-        dmc.NavLink(
-            label=page["name"],
-            href=page["relative_path"],
-            active="exact",
-            **kwargs,
-        )
-        for page in page_registry.values()
-        if page["path"] != "/"
-    ]
+app.index_string = app.index_string.replace(
+    "{%metas%}",
+    '{%metas%}<link rel="manifest" href="/assets/manifest.json">',
+)
 
 
 app.layout = dmc.MantineProvider(
@@ -77,7 +66,15 @@ app.layout = dmc.MantineProvider(
             size="75%",
             title="Menu",
             hiddenFrom="md",
-            children=nav_links(),
+            children=[
+                dmc.NavLink(
+                    label=page["name"],
+                    href=page["relative_path"],
+                    active="exact",
+                )
+                for page in page_registry.values()
+                if page["path"] != "/"
+            ],
         ),
         dmc.AppShell(
             header={"height": 60},
@@ -119,14 +116,21 @@ app.layout = dmc.MantineProvider(
                                         dmc.Group(
                                             visibleFrom="md",
                                             gap="xs",
-                                            children=nav_links(
-                                                className="nav-header-link",
-                                                w="auto",
-                                                px="sm",
-                                                py="xs",
-                                                c="white",
-                                                style={"borderRadius": "6px"},
-                                            ),
+                                            children=[
+                                                dmc.NavLink(
+                                                    label=page["name"],
+                                                    href=page["relative_path"],
+                                                    active="exact",
+                                                    className="nav-header-link",
+                                                    w="auto",
+                                                    px="sm",
+                                                    py="xs",
+                                                    c="white",
+                                                    style={"borderRadius": "6px"},
+                                                )
+                                                for page in page_registry.values()
+                                                if page["path"] != "/"
+                                            ],
                                         ),
                                     ],
                                 ),
