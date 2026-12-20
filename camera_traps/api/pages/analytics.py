@@ -733,8 +733,8 @@ def update_tracks_histogram(
     fig.update_layout(
         template="mantine_dark" if theme == "dark" else "mantine_light",
         bargap=0.2,
-        xaxis=dict(title="Number of tracks", dtick=1),
-        yaxis=dict(title="Number of videos", dtick=1),
+        xaxis=dict(title="Number of tracks"),
+        yaxis=dict(title="Number of videos"),
         margin=dict(l=20, r=20, t=20, b=20),
         autosize=True,
     )

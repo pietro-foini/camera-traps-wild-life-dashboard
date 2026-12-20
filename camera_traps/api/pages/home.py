@@ -471,8 +471,8 @@ def update_duration_histogram(theme: str, date_range: list[str | None], sites: l
     )
     fig.update_layout(
         template="mantine_dark" if theme == "dark" else "mantine_light",
-        xaxis=dict(title="Duration (s)", dtick=1),
-        yaxis=dict(title="Number of videos", dtick=1),
+        xaxis=dict(title="Duration (s)"),
+        yaxis=dict(title="Number of videos"),
         margin=dict(l=20, r=20, t=20, b=20),
         autosize=True,
     )
