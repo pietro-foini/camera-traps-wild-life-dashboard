@@ -27,4 +27,5 @@ WHERE TRUE
         SELECT 1
         FROM video_validations AS val
         WHERE val.video_input_id = vi.id
-    );
+    )
+ORDER BY date DESC;

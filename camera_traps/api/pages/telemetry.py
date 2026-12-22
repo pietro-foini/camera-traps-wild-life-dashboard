@@ -278,7 +278,7 @@ def update_battery_solar(theme: str, date_range: list[str | None], sites: list[s
                 mode="lines+markers",
                 line=dict(color=color),
                 customdata=df_site[["state", "temperature"]],
-                hovertemplate=f"<b>Site {site}</b> · Voltage: <b>%{{y:.2f}} V</b> (%{{customdata[0]}}; %{{customdata[1]}} °C)<extra></extra>",
+                hovertemplate=f"<b>Site {site}</b> · Battery: <b>%{{y:.2f}} V</b> (%{{customdata[0]}}; %{{customdata[1]}} °C)<extra></extra>",
             ),
             row=1,
             col=1,

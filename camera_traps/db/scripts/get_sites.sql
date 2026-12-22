@@ -1,3 +1,3 @@
 SELECT
     DISTINCT site AS site
-FROM victron_readings
+FROM video_inputs
