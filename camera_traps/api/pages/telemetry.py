@@ -323,6 +323,7 @@ def update_battery_solar(theme: str, date_range: list[str | None], sites: list[s
             bordercolor="#373A40" if theme == "dark" else "#dee2e6",
             font=dict(color="#C1C2C5" if theme == "dark" else "#212529"),
         ),
+        hoverdistance=1,
         legend=dict(title_text="Site"),
         hovermode="x unified",
         hoversubplots="axis",
